@@ -6,7 +6,9 @@
 > topology, node identity, credential or cost data.
 > Policy: [`docs/PUBLIC_REPO_BOUNDARY.md`](../../docs/PUBLIC_REPO_BOUNDARY.md)
 
-A dismissible stock-ticker banner that surfaces the MADFAM platform ecosystem at the very bottom of every landing app. All platform names scroll horizontally in a continuous marquee (NYSE-style).
+A dismissible stock-ticker banner that surfaces the MADFAM platform ecosystem at the bottom of a landing page. All platform names scroll horizontally in a continuous marquee (NYSE-style).
+
+**It never renders inside an app** (standing rule, 2026-12-06): no signed-in screen, no sign-in, registration, password-recovery or onboarding page, and only on the select landing pages whose upsell or cross-sell the per-platform SKU analysis supports. See [Where it may render](#where-it-may-render-standing-rule-2026-12-06).
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -29,23 +31,61 @@ membership is a filter over that package's product registry (see below).
 
 You'll need a valid `~/.npmrc` with a token for `npm.madfam.io` — see the operator registry notes in the private `internal-devops` repository (`access/npm-registry.md`; pointer only, not reachable without organisation access).
 
+## Where it may render (standing rule, 2026-12-06)
+
+- **Never inside an app.** No signed-in screen, and no sign-in, registration,
+  password-recovery or onboarding page. A page where a visitor uses the product
+  without an account (a search, a reader, a quote wizard, a client portal, a
+  demo of the signed-in screens) counts as an app surface too.
+- **Only on select landing pages**, as the one upsell or cross-sell the
+  per-platform, per-offer SKU analysis supports for that page. Which pages and
+  which offers is decided per platform, outside this package.
+- **Never in a root layout or an app shell.** A root layout also wraps the
+  sign-in page and the signed-in screens, and this component cannot tell a
+  landing page from an app screen. The mount decides, default-deny.
+
+Full contract: [`docs/ECOSYSTEM_BANNER.md`](../../docs/ECOSYSTEM_BANNER.md#where-the-banner-may-render-standing-rule-2026-12-06).
+
 ## Usage
 
+Mount it on the landing page that carries the offer:
+
 ```tsx
-// app/layout.tsx (Next.js, sticky bottom of every page)
+// app/page.tsx (Next.js): a landing page, not app/layout.tsx
 import { EcosystemBanner } from '@madfam/ecosystem-banner';
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function LandingPage() {
   return (
-    <html>
-      <body>
-        {children}
-        <EcosystemBanner />
-      </body>
-    </html>
+    <>
+      <Landing />
+      <EcosystemBanner />
+    </>
   );
 }
 ```
+
+When several landing pages share one layout, mount it behind an explicit list
+of landing paths. Every other path, including any added later, renders nothing:
+
+```tsx
+// components/EcosystemBannerMount.tsx (Next.js App Router)
+'use client';
+import { usePathname } from 'next/navigation';
+import { EcosystemBanner } from '@madfam/ecosystem-banner';
+
+// The landing pages that carry an ecosystem offer. Never a sign-in,
+// registration, onboarding or signed-in path.
+const BANNER_LANDING_PATHS = new Set(['/', '/pricing']);
+
+export function EcosystemBannerMount() {
+  const pathname = usePathname();
+  if (!BANNER_LANDING_PATHS.has(pathname)) return null;
+  return <EcosystemBanner />;
+}
+```
+
+Keep a test in your own CI that pins that list and fails when an app path is
+added to it.
 
 ### Props
 
@@ -111,17 +151,20 @@ generated file; Wave 2.7 removed that second copy in favour of the shared filter
 
 ## Adopting in a new landing
 
-1. `pnpm add @madfam/ecosystem-banner` (with the registry configured)
-2. Mount `<EcosystemBanner />` at the bottom of your root layout — outside provider trees if you have any client-side state, since the banner has its own SSR-safe local state
-3. If you want a subset of platforms, pass `platforms={...}` (the default list has 21 entries at the 2026-09-23 projection)
+1. Confirm that the landing page is one the per-platform SKU analysis selects for an ecosystem offer. If it is not, do not mount the banner.
+2. `pnpm add @madfam/ecosystem-banner` (with the registry configured)
+3. Mount `<EcosystemBanner />` at the bottom of that landing page, or behind a path-gated mount (see [Usage](#usage)). Never in a root layout or an app shell. Keep it outside provider trees if you have any client-side state, since the banner has its own SSR-safe local state
+4. If you want a subset of platforms, pass `platforms={...}` (the default list has 21 entries at the 2026-09-23 projection)
+5. Add a test to your CI that pins the landing paths and rejects app paths
 
-That's it. No CSS to import, no provider to wrap, no theme to extend, and no Tailwind content scanning required.
+No CSS to import, no provider to wrap, no theme to extend, and no Tailwind content scanning required.
 
 ## Footer contract
 
-Mount the banner once at the bottom of the landing layout. **Do not** duplicate
-ecosystem platform links in the product footer — footers are product-owned
-(legal, support, product docs only). Public contract: `docs/ECOSYSTEM_BANNER.md`.
+Where a landing page carries the banner, mount it once, at the bottom of that
+page. **Do not** duplicate ecosystem platform links in the product footer —
+footers are product-owned (legal, support, product docs only). Public contract:
+`docs/ECOSYSTEM_BANNER.md`.
 
 ## Development
 

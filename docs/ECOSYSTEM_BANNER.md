@@ -2,8 +2,11 @@
 
 **Last verified: 2026-10-11** — package name, version and source path checked
 against `packages/ecosystem-banner/package.json` on that date.
+**Placement rule: 2026-12-06** — owner direction of that date; see
+[Where the banner may render](#where-the-banner-may-render-standing-rule-2026-12-06).
 
-Public contract for the shared bottom marquee across MADFAM product landings.
+Public contract for the shared bottom marquee, which renders on select MADFAM
+product landing pages and never inside an app.
 
 ## Package
 
@@ -33,13 +36,42 @@ pnpm add @madfam/ecosystem-banner@0.3.0
 See [`packages/ecosystem-banner/README.md`](../packages/ecosystem-banner/README.md)
 for the mount API, `testId`, and vendor-script behaviour.
 
-## Banner (bottom marquee)
+## Where the banner may render (standing rule, 2026-12-06)
 
-Every product landing mounts the shared ticker **once** — typically in the root
-layout footer region. The banner lists cross-platform links in a single
-scrolling strip.
+Owner direction of 2026-12-06, a standing rule for every MADFAM product:
 
-Do **not** duplicate platform links elsewhere in the footer.
+- **Never inside an app.** The banner does not render on any signed-in screen,
+  nor on a sign-in, registration, password-recovery or onboarding page. A page
+  where a visitor uses the product itself without an account (a search, a
+  reader, a quote wizard, a client portal, a demo that imitates the signed-in
+  screens) is treated as an app surface too, until that reading is ruled on.
+- **Only on select landing pages**, and only as a direct upsell or cross-sell
+  that the per-platform, per-offer SKU analysis supports. Which landing pages
+  qualify, and which offer each one carries, is decided per platform outside
+  this repository. This contract does not list them.
+- **Default-deny.** A page that is not on its product's explicit list of banner
+  landing pages renders no banner. That includes every page added later.
+
+Holding the rule in a consumer:
+
+- **Never mount the banner in a root layout or an app shell.** A root layout
+  also wraps the sign-in page and the signed-in screens, and the component
+  cannot tell a landing page from an app screen. Only the mount can.
+- Mount it **on the landing page itself**, or behind a mount that checks the
+  current path against an explicit list of that product's landing paths and
+  renders nothing for any other path. Both forms are shown in
+  [`packages/ecosystem-banner/README.md`](../packages/ecosystem-banner/README.md#usage).
+- Keep a test in the consumer's own CI that pins that list, fails when a path
+  that looks like an app surface (sign-in, registration, account, dashboard,
+  settings, admin, onboarding, portal) is on it, and allows exactly one
+  importer of the banner component.
+
+Where a landing page carries the banner, mount it **once**. Do **not** duplicate
+platform links elsewhere in the footer.
+
+**Open (2026-12-06).** Today's component is a ticker of the whole platform list.
+The rule asks for one upsell or cross-sell per landing page; turning the ticker
+into a single worded offer is design work that has not been done.
 
 ## Footer (product-owned)
 
@@ -50,7 +82,8 @@ Product footers contain only product-specific content:
 - Copyright
 
 **Exclude** from product footers: Janua, Enclii, Dhanam, Selva and other
-ecosystem platform links. Those live in the banner only.
+ecosystem platform links. They appear only in the banner, and only on the
+landing pages that carry one.
 
 ## Link hygiene
 
@@ -130,10 +163,18 @@ per-landing matrix is private:
 `internal-devops/ecosystem/ecosystem-banner-footer-audit-2026-06-15.md`
 (dated 2026-06-15).
 
-**Not re-verified since.** Whether every current landing mounts the banner, and
-whether any has drifted back to duplicating platform links in its footer, is
-unestablished as of 2026-07-25. **What would settle it:** re-run the per-landing
-audit and record the date.
+**Superseded 2026-12-06.** The June rollout aimed for every product landing to
+mount the banner. The placement rule above replaces that aim: the banner leaves
+every app surface, and a landing page keeps it only where the SKU analysis
+supports an offer. The per-product rollout of the rule is recorded privately:
+`internal-devops/decisions/2026-12-06-ecosystem-banner-out-of-app-surfaces-rollout.md`
+(pointer only, not reachable without organisation access).
+
+**Not verified from this repository.** No live page was opened for this
+document. Whether a deployed product still renders the banner on an app surface,
+or has drifted back to duplicating platform links in its footer, is not
+established here. **What would settle it:** a per-product check of the deployed
+pages against each product's own landing list, with its date.
 
 ## Related
 
