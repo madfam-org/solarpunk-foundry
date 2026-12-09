@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "product": "solarpunk-foundry",
+  "service": "solarpunk-foundry",
+  "owner": "solarpunk-foundry",
+  "coverage": "partial",
+  "source_revision": "7bd39706e059caaaedf7861e9e787de56c5a963e",
+  "observed_at": "2026-12-09T13:18:29+00:00",
+  "capabilities": [
+    {
+      "id": "product-projection",
+      "label": "Consultar el registro público de productos",
+      "job": "Leer la proyección pública de productos que distribuye el paquete compartido.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/7bd39706e059caaaedf7861e9e787de56c5a963e/packages/core/src/products/projection.public.json",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "https://github.com/madfam-org/solarpunk-foundry/blob/7bd39706e059caaaedf7861e9e787de56c5a963e/packages/core/src/products/projection.public.json",
+          "action": "read",
+          "access": "anonymous",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/7bd39706e059caaaedf7861e9e787de56c5a963e/packages/core/src/products/projection.public.json"
+        }
+      ],
+      "offers": []
+    }
+  ]
+}
