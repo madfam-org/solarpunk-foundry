@@ -4,7 +4,7 @@
  * inline text exactly as a surface ships it and run it against fake globals.
  */
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
@@ -44,7 +44,8 @@ const desktop = { userAgent: 'Mozilla/5.0 Chrome/128', hardwareConcurrency: 8, d
 
 describe('the embedded sources', () => {
   it('match core.js and bootstrap.js (run scripts/generate-sources.mjs after editing them)', () => {
-    const read = (name: string): string => readFileSync(fileURLToPath(new URL(`../${name}`, import.meta.url)), 'utf8');
+    // vitest runs in the package directory; under happy-dom `import.meta.url` is not a file URL.
+    const read = (name: string): string => readFileSync(join(process.cwd(), 'src', name), 'utf8');
     expect(CORE_SOURCE).toBe(read('core.js'));
     expect(BOOTSTRAP_SOURCE).toBe(read('bootstrap.js'));
   });
