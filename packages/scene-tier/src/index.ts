@@ -26,5 +26,5 @@ export {
   watchPreferences,
 } from './browser.js';
 export type { TierOptions, TierSource, TierState, WebglProbe } from './browser.js';
-export { buildSceneTierBootstrap } from './inline.js';
+export { buildSceneTierBootstrap, stripComments } from './inline.js';
 export type { BootstrapOptions } from './inline.js';

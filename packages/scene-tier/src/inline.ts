@@ -26,9 +26,24 @@ export interface BootstrapOptions {
   readonly storageKey?: string;
 }
 
+/**
+ * The sources without their comments and blank lines: the documentation stays in
+ * the files, and every page's <head> carries only the code. Conservative on
+ * purpose (block comments, and lines that are only a line comment); the parity
+ * tests run the stripped text, so a strip that broke the code would fail them.
+ */
+export function stripComments(source: string): string {
+  return source
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .split('\n')
+    .filter((line) => line.trim() !== '' && !line.trim().startsWith('//'))
+    .map((line) => line.replace(/\s+$/, ''))
+    .join('\n');
+}
+
 export function buildSceneTierBootstrap(options: BootstrapOptions = {}): string {
   const key = options.storageKey ?? DEFAULT_STORAGE_KEY;
   if (!KEY_RE.test(key)) throw new Error(`scene-tier: storage key must match ${KEY_RE} (got ${JSON.stringify(key)})`);
-  const classic = CORE_SOURCE.replace(/^export\s+/gm, '');
-  return `var SCENE_TIER_STORAGE_KEY = ${JSON.stringify(key)};\n${classic}\n${BOOTSTRAP_SOURCE}`;
+  const classic = stripComments(CORE_SOURCE).replace(/^export\s+/gm, '');
+  return `var SCENE_TIER_STORAGE_KEY = ${JSON.stringify(key)};\n${classic}\n${stripComments(BOOTSTRAP_SOURCE)}`;
 }

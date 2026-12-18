@@ -51,10 +51,15 @@ describe('the embedded sources', () => {
 });
 
 describe('inline bootstrap parity', () => {
-  it('ships no ESM syntax and sets the tier from cheap signals', () => {
+  it('ships no ESM syntax and no comments, small enough for every page’s head', () => {
     const src = buildSceneTierBootstrap();
     expect(src).not.toMatch(/^\s*export\s/m);
     expect(src).not.toMatch(/^\s*import\s/m);
+    expect(src).not.toContain('/*');
+    expect(src.length).toBeLessThan(5000);
+  });
+
+  it('sets the tier from cheap signals', () => {
     expect(run({ html: new Map(), search: '', storage: {}, nav: desktop })).toEqual({ tier: 'full', source: 'signals' });
   });
 
