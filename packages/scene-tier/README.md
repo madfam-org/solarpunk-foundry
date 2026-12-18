@@ -127,6 +127,30 @@ if (tier !== 'still') {
 :root:not([data-tier='still']) .poster { display: none; }
 ```
 
+## Presentation scenes and tools
+
+The tiers above are for **presentation**: a scene that has a drawn equivalent,
+such as a landing's hero, a storytelling voyage, or a dashboard's optional 3D
+view with a 2D twin. There, `still` means the drawn equivalent, and reduced
+motion is reason enough for it.
+
+Where **3D is the task**, as in a CAD studio, a digital twin, or a G-code or
+point-cloud viewer, withholding the viewport would withhold the product. Such a
+tool uses the capability half only:
+
+```ts
+import { capabilityTier, probeWebgl, readCheapSignals } from '@madfam/scene-tier';
+
+const probe = probeWebgl();
+const capability = capabilityTier({ ...readCheapSignals(window), ...probe });
+// 'still': say plainly that this device cannot draw the 3D view (no WebGL2, or a
+//          software renderer), and offer the tool's non-3D path if it has one.
+// 'lite':  pixel ratio 1, no post-processing, lighter meshes.
+// 'full':  everything.
+// Reduced motion in a tool stops auto-rotation and animated camera moves; it
+// never hides the viewport.
+```
+
 ## Vendoring (no private npm)
 
 A consumer that cannot reach `npm.madfam.io` vendors the source, the way
