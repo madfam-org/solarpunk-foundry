@@ -24,8 +24,8 @@ import {
   parseStoredTier,
   readCheapSignals,
   resolveTier,
-} from './core.js';
-import type { Tier } from './core.js';
+} from './core';
+import type { Tier } from './core';
 
 export type TierSource =
   | 'override'

@@ -8,9 +8,9 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_STORAGE_KEY, TIER_VERSION, classifyTier, readCheapSignals } from '../core.js';
-import { buildSceneTierBootstrap } from '../inline.js';
-import { BOOTSTRAP_SOURCE, CORE_SOURCE } from '../sources.generated.js';
+import { DEFAULT_STORAGE_KEY, TIER_VERSION, classifyTier, readCheapSignals } from '../core';
+import { buildSceneTierBootstrap } from '../inline';
+import { BOOTSTRAP_SOURCE, CORE_SOURCE } from '../sources.generated';
 
 interface FakeDom {
   html: Map<string, string>;

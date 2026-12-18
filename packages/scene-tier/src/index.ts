@@ -12,8 +12,8 @@ export {
   parseTierOverride,
   readCheapSignals,
   resolveTier,
-} from './core.js';
-export type { StoredTier, Tier, TierSignals } from './core.js';
+} from './core';
+export type { StoredTier, Tier, TierSignals } from './core';
 export {
   TIER_CHANGE_EVENT,
   currentTier,
@@ -24,7 +24,7 @@ export {
   settleTier,
   userChoseTier,
   watchPreferences,
-} from './browser.js';
-export type { TierOptions, TierSource, TierState, WebglProbe } from './browser.js';
-export { buildSceneTierBootstrap, stripComments } from './inline.js';
-export type { BootstrapOptions } from './inline.js';
+} from './browser';
+export type { TierOptions, TierSource, TierState, WebglProbe } from './browser';
+export { buildSceneTierBootstrap, stripComments } from './inline';
+export type { BootstrapOptions } from './inline';

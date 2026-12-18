@@ -11,8 +11,8 @@ import {
   settleTier,
   userChoseTier,
   watchPreferences,
-} from '../browser.js';
-import { DEFAULT_STORAGE_KEY, TIER_VERSION } from '../core.js';
+} from '../browser';
+import { DEFAULT_STORAGE_KEY, TIER_VERSION } from '../core';
 
 type Answer = 'gpu' | 'software' | 'none';
 

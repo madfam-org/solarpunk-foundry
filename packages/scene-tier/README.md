@@ -148,3 +148,7 @@ in `<head>`: no imports, no optional chaining, no `??`, no template literals,
 and only `var` at the top level. After editing either file, run
 `pnpm --filter @madfam/scene-tier generate`. The suite fails when the embedded
 text (`src/sources.generated.ts`) no longer matches the files.
+
+Relative imports inside the package carry no extension (`./core`, not
+`./core.js`), so a vendored copy builds unchanged under Next.js, Vite, Astro and
+esbuild without any `extensionAlias` setting.

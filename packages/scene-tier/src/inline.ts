@@ -15,8 +15,8 @@
  * `suppressHydrationWarning` because the bootstrap changes <html>'s attributes
  * before React hydrates.
  */
-import { DEFAULT_STORAGE_KEY } from './core.js';
-import { BOOTSTRAP_SOURCE, CORE_SOURCE } from './sources.generated.js';
+import { DEFAULT_STORAGE_KEY } from './core';
+import { BOOTSTRAP_SOURCE, CORE_SOURCE } from './sources.generated';
 
 /** A key is written into an inline script, so it is held to a plain alphabet. */
 const KEY_RE = /^[A-Za-z0-9_.:-]{1,64}$/;

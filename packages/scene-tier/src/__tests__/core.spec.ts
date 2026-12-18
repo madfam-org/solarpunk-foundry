@@ -15,8 +15,8 @@ import {
   parseTierOverride,
   readCheapSignals,
   resolveTier,
-} from '../core.js';
-import type { Tier, TierSignals } from '../core.js';
+} from '../core';
+import type { Tier, TierSignals } from '../core';
 
 const base: TierSignals = {
   webgl2: null,
