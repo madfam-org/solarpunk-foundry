@@ -728,9 +728,9 @@ presents as a rendering or timeout bug rather than a network one.
 
 ## 📦 VIII. Shared packages (`@madfam/*`)
 
-**Sixteen** packages under `packages/`, plus **one tombstone**. `ls packages | wc -l` returns
-**17**: the sixteen below and retired `ui/`. Versions re-read 2026-09-23; `@madfam/product-telemetry`
-added 2026-11-12 (unpublished). **Registry of record
+**Seventeen** packages under `packages/`, plus **one tombstone**. `ls packages | wc -l` returns
+**18**: the seventeen below and retired `ui/`. Versions re-read 2026-09-23; `@madfam/product-telemetry`
+added 2026-11-12 and `@madfam/scene-tier` 2026-12-18 (both unpublished). **Registry of record
 (owner ruling 2026-09-23):** `@madfam/core` publishes to the **public npmjs registry**; the
 rest publish to the private `npm.madfam.io` Verdaccio registry. Each package's
 `publishConfig.registry` decides, and `.github/workflows/publish-package.yml` follows it.
@@ -750,6 +750,7 @@ rest publish to the private `npm.madfam.io` Verdaccio registry. Each package's
 | `@madfam/product-telemetry` | 0.1.0 | Privacy-first product telemetry: the `telemetry.event/v1` contract, browser client, same-origin route handler and gate handler. Not `@madfam/telemetry` (tracing) |
 | `@madfam/webhook-attribution` | 0.1.0 | Signed payment-attribution HMAC sign/verify + idempotency — the §IV.4 contract, packaged |
 | `@madfam/ecosystem-banner` | 0.3.0 | Dismissible ecosystem ticker for product landings ([`docs/ECOSYSTEM_BANNER.md`](docs/ECOSYSTEM_BANNER.md)). 0.3.0 is the source version (re-read 2026-11-26); it was not published as of the doc's 2026-10-11 check, and product landings still pin 0.1.x (Dhanam 0.1.3, Tezca 0.1.4) |
+| `@madfam/scene-tier` | 0.1.0 | Which experience a device gets for a 3D scene (`still` / `lite` / `full`): an inline `<head>` bootstrap plus a demote-only WebGL2 probe, from Yantra4D's landing tier. Unpublished; vendorable without private npm |
 | `@madfam/tsconfig` | 0.1.0 | Shared TypeScript baseline (`base`, `library`, `react-library`, `next`, `node`, `vite`) — every package here extends it |
 | `@madfam/eslint-config` | 0.1.0 | Shared ESLint baseline (eslintrc shape, ESLint 8) — the root and every package extend it |
 | `@madfam/prettier-config` | 0.1.0 | Shared Prettier baseline; the root `package.json` points `prettier` at it |
@@ -781,7 +782,7 @@ unverified from this repo (the registry needs authentication to read).
 | `@madfam/enclii-sdk` | `enclii` | none declared |
 | `@madfam/geom-core` | `geom-core` | none declared; not published (§VI) |
 
-This repo is the home of the sixteen packages above, not of the whole `@madfam` scope.
+This repo is the home of the seventeen packages above, not of the whole `@madfam` scope.
 
 `@madfam/webhook-attribution` exists precisely so the §IV.4 signing contract is not
 reimplemented per repo. As of the 2026-07-08 verification, **no repo had adopted it**;

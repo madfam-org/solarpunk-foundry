@@ -22,7 +22,7 @@ working tree on 2026-07-25; registry ownership cross-checked against
 
 - The **public ecosystem contract hub** for MADFAM (Lane B). See [README.md](README.md) §0
   for what that means and what it excludes.
-- Home of the sixteen `@madfam/*` shared packages in `packages/`. Registry of record
+- Home of the seventeen `@madfam/*` shared packages in `packages/`. Registry of record
   (ruling 2026-09-23): `@madfam/core` → public npmjs; the rest → the private
   `npm.madfam.io` Verdaccio registry. Other `@madfam/*` packages are built in other
   repos — scope map in [README.md](README.md) §VIII.
@@ -80,9 +80,9 @@ Two caveats on that table:
 
 ## `@madfam/*` packages
 
-Sixteen packages plus one tombstone — `ls packages | wc -l` returns 17. Versions
+Seventeen packages plus one tombstone — `ls packages | wc -l` returns 18. Versions
 are what `package.json` declares in the working tree as of 2026-09-23
-(`@madfam/product-telemetry` added 2026-11-12). Nothing has
+(`@madfam/product-telemetry` added 2026-11-12, `@madfam/scene-tier` 2026-12-18). Nothing has
 been published since 2026-07-17 and nothing will be until the operator credential
 rotation (O1) is done; `@madfam/core` targets public npmjs (its npmjs `1.0.0` /
 `0.1.0` from 2025-11-26 predate the generated registry), everything else
@@ -103,6 +103,7 @@ rotation (O1) is done; `@madfam/core` targets public npmjs (its npmjs `1.0.0` /
 | `@madfam/product-telemetry` | 0.1.0 | Product telemetry (`telemetry.event/v1`): browser client, same-origin route handler, gate handler; zero dependencies |
 | `@madfam/webhook-attribution` | 0.1.0 | Signed payment-attribution HMAC sign/verify + idempotency |
 | `@madfam/ecosystem-banner` | 0.3.0 (source, 2026-11-26; not published as of 2026-10-11, product landings pin 0.1.x) | Bottom ticker for ecosystem offers/links on product landings — **not** a footer; product footers exclude platform links ([docs/ECOSYSTEM_BANNER.md](docs/ECOSYSTEM_BANNER.md)) |
+| `@madfam/scene-tier` | 0.1.0 (unpublished, 2026-12-18) | `still` / `lite` / `full` device check for 3D scenes: inline `<head>` bootstrap + demote-only WebGL2 probe; vendorable (`scripts/vendor-scene-tier.sh`) |
 | `@madfam/tsconfig` | 0.1.0 | Shared TypeScript baseline; every package here extends it |
 | `@madfam/eslint-config` | 0.1.0 | Shared ESLint baseline (eslintrc shape, ESLint 8) |
 | `@madfam/prettier-config` | 0.1.0 | Shared Prettier baseline; referenced from the root `package.json` |

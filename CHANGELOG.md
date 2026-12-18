@@ -14,6 +14,26 @@ a contemporaneous record.
 
 ## Unreleased
 
+### 2026-12-18 — New package: `@madfam/scene-tier` 0.1.0 (unpublished)
+
+- **Added `packages/scene-tier`**: one device check for every surface that draws
+  a 3D scene. The tiers are `still` (no 3D bytes), `lite` and `full`. An inline
+  `<head>` bootstrap decides from cheap signals before first paint, and a
+  demote-only WebGL2 probe (`failIfMajorPerformanceCaveat`, software-renderer
+  names) settles it right before a scene loads. Also: `?tier=` override, the
+  visitor's choice, context-loss and preference step-downs.
+- The rules are Yantra4D's landing tier (yantra4d `main` 32d12807, read
+  2026-12-18), with one deliberate change: a stored measurement holds the
+  device's capability only, and reduced motion, reduced data and crawler status
+  are read live on every load.
+- A read of fourteen repositories' `main` on 2026-12-18 found five different
+  checks and several 3D surfaces with none; adoption is per repository.
+- Package count is now seventeen plus one tombstone (`ls packages | wc -l`
+  returns 18); `README.md`, `AGENTS.md`, `AI_CONTEXT.md`, `llms.txt` and
+  `llms-full.txt` updated. Not published; publishing is the manual
+  `publish-package.yml` dispatch. `scripts/vendor-scene-tier.sh` vendors it
+  without private npm.
+
 ### 2026-11-12 — New package: `@madfam/product-telemetry` 0.1.0 (unpublished)
 
 - **Added `packages/product-telemetry`**, the shared implementation of the
