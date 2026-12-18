@@ -160,7 +160,11 @@ A consumer that cannot reach `npm.madfam.io` vendors the source, the way
 packages/scene-tier/scripts/vendor-scene-tier.sh /path/to/repo/src/vendor/scene-tier
 ```
 
-The script copies the source and writes `SOURCE.json`, which records the package
+`core.js` and `browser.js` are plain ES modules with `.d.ts` beside them, so a page
+with no build step imports `./vendor/scene-tier/browser.js` as it is. The
+bootstrap text (`buildSceneTierBootstrap`) needs a build or a server, because it
+is assembled from `inline.ts`; such a page can skip it, and `settleTier()` will
+decide on its own. The script copies the source and writes `SOURCE.json`, which records the package
 version, the foundry commit and a SHA-256 for every file. Keep the vendored
 files unedited. A consumer test can assert the hashes in `SOURCE.json` so a
 local edit fails CI. Re-run the script to update.

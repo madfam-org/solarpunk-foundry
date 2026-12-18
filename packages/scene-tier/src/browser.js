@@ -9,6 +9,9 @@
  * (`probed: true`) or chosen (`user: true`), so an unmeasured guess never
  * masquerades as a probe result on the next visit.
  *
+ * Plain JavaScript (an ES module, with `browser.d.ts`), so a page with no build
+ * step can import it as it is, beside `core.js`.
+ *
  * A page that cannot inline the bootstrap still gets the same answer: when
  * `<html>` carries no tier yet (`source: 'markup'`), `settleTier()` resolves it
  * from the same precedence first (override > stored > signals). The bootstrap
@@ -24,48 +27,16 @@ import {
   parseStoredTier,
   readCheapSignals,
   resolveTier,
-} from './core';
-import type { Tier } from './core';
-
-export type TierSource =
-  | 'override'
-  | 'user'
-  | 'stored'
-  | 'signals'
-  | 'probe'
-  | 'error'
-  | 'markup'
-  | 'lost'
-  | 'preference';
-
-export interface TierState {
-  readonly tier: Tier;
-  readonly source: TierSource;
-}
-
-export interface WebglProbe {
-  /** A WebGL2 context could be created. */
-  readonly webgl2: boolean;
-  /** The only context available is software-rasterized. */
-  readonly softwareRenderer: boolean;
-  /** Unmasked renderer string when the browser exposes it; null otherwise. */
-  readonly renderer: string | null;
-}
-
-export interface TierOptions {
-  /** localStorage key for the measured or chosen tier. Default `madfam.scene_tier.v1`. */
-  readonly storageKey?: string;
-  readonly now?: number;
-}
+} from './core.js';
 
 /** Fired on `window` whenever the tier on <html> changes; `detail` is the `TierState`. */
 export const TIER_CHANGE_EVENT = 'madfam:scene-tier-change';
 
-function root(): HTMLElement | null {
+function root() {
   return typeof document !== 'undefined' ? document.documentElement : null;
 }
 
-function safeGet(key: string): string | null {
+function safeGet(key) {
   try {
     return globalThis.localStorage?.getItem(key) ?? null;
   } catch {
@@ -73,7 +44,7 @@ function safeGet(key: string): string | null {
   }
 }
 
-function safeSet(key: string, value: string | null): void {
+function safeSet(key, value) {
   try {
     if (value === null) globalThis.localStorage?.removeItem(key);
     else globalThis.localStorage?.setItem(key, value);
@@ -83,21 +54,21 @@ function safeSet(key: string, value: string | null): void {
 }
 
 /** The tier the page is rendering now, as the bootstrap (or a later step) left it. */
-export function currentTier(): TierState {
+export function currentTier() {
   const el = root();
   const tier = el?.getAttribute('data-tier');
-  const source = (el?.getAttribute('data-tier-source') as TierSource | null) ?? 'markup';
+  const source = el?.getAttribute('data-tier-source') ?? 'markup';
   if (tier === 'still' || tier === 'lite' || tier === 'full') return { tier, source };
   return { tier: 'still', source: 'markup' };
 }
 
-function applyTier(tier: Tier, source: TierSource): TierState {
+function applyTier(tier, source) {
   const el = root();
   if (el) {
     el.setAttribute('data-tier', tier);
     el.setAttribute('data-tier-source', source);
   }
-  const state: TierState = { tier, source };
+  const state = { tier, source };
   try {
     globalThis.dispatchEvent?.(new CustomEvent(TIER_CHANGE_EVENT, { detail: state }));
   } catch {
@@ -114,18 +85,18 @@ function applyTier(tier: Tier, source: TierSource): TierState {
  * request succeeds, the machine has WebGL but no GPU behind it: a `still`
  * device, whatever its core count says.
  */
-export function probeWebgl(doc: Document | undefined = typeof document !== 'undefined' ? document : undefined): WebglProbe {
+export function probeWebgl(doc = typeof document !== 'undefined' ? document : undefined) {
   if (!doc) return { webgl2: false, softwareRenderer: false, renderer: null };
-  let canvas: HTMLCanvasElement;
+  let canvas;
   try {
     canvas = doc.createElement('canvas');
   } catch {
     return { webgl2: false, softwareRenderer: false, renderer: null };
   }
-  const tryContext = (caveat: boolean): WebGL2RenderingContext | null => {
+  const tryContext = (caveat) => {
     try {
       const gl = canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: caveat, powerPreference: 'default' });
-      return gl && typeof (gl as WebGL2RenderingContext).getParameter === 'function' ? (gl as WebGL2RenderingContext) : null;
+      return gl && typeof gl.getParameter === 'function' ? gl : null;
     } catch {
       return null;
     }
@@ -139,11 +110,11 @@ export function probeWebgl(doc: Document | undefined = typeof document !== 'unde
     softwareRenderer = true;
   }
 
-  let renderer: string | null = null;
+  let renderer = null;
   try {
     const info = gl.getExtension('WEBGL_debug_renderer_info');
     if (info) {
-      const value: unknown = gl.getParameter(info.UNMASKED_RENDERER_WEBGL);
+      const value = gl.getParameter(info.UNMASKED_RENDERER_WEBGL);
       renderer = typeof value === 'string' ? value : null;
     }
   } catch {
@@ -167,7 +138,7 @@ export function probeWebgl(doc: Document | undefined = typeof document !== 'unde
  * Call it right before a scene's chunk would load, never in <head>. Idempotent
  * and cheap after the first call: a fresh stored record short-circuits.
  */
-export function settleTier(options: TierOptions = {}): TierState {
+export function settleTier(options = {}) {
   const key = options.storageKey ?? DEFAULT_STORAGE_KEY;
   const now = options.now ?? Date.now();
   let current = currentTier();
@@ -179,7 +150,7 @@ export function settleTier(options: TierOptions = {}): TierState {
       search: typeof location !== 'undefined' ? location.search : '',
       storedRaw: safeGet(key),
       now,
-      signals: readCheapSignals(globalThis as unknown as Window),
+      signals: readCheapSignals(globalThis),
     });
     current = applyTier(resolved.tier, resolved.source);
   }
@@ -187,7 +158,7 @@ export function settleTier(options: TierOptions = {}): TierState {
   // A scene already stepped down on this page; a new probe must not undo that.
   if (current.source === 'lost' || current.source === 'preference' || current.source === 'probe') return current;
 
-  const signals = readCheapSignals(globalThis as unknown as Window);
+  const signals = readCheapSignals(globalThis);
   const stored = parseStoredTier(safeGet(key), now);
   if (stored && stored.probed) {
     // The device was measured on an earlier visit; today's preferences still apply.
@@ -209,7 +180,7 @@ export function settleTier(options: TierOptions = {}): TierState {
  * lost (`source: 'lost'`), or the visitor asked for less (`'preference'`). Never
  * raises the tier and is not stored: the next visit measures again.
  */
-export function demoteTier(tier: Tier, source: 'lost' | 'preference'): TierState {
+export function demoteTier(tier, source) {
   const current = currentTier();
   const lower = lowerTier(current.tier, tier);
   return lower === current.tier && current.source === source ? current : applyTier(lower, source);
@@ -220,10 +191,10 @@ export function demoteTier(tier: Tier, source: 'lost' | 'preference'): TierState
  * reduced data while it is open. Turning them off again does not raise the tier
  * mid-visit; the next page load decides afresh. Returns the unsubscribe.
  */
-export function watchPreferences(): () => void {
+export function watchPreferences() {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return () => undefined;
   const queries = ['(prefers-reduced-motion: reduce)', '(prefers-reduced-data: reduce)'].map((query) => window.matchMedia(query));
-  const onChange = (event: MediaQueryListEvent): void => {
+  const onChange = (event) => {
     if (event.matches) demoteTier('still', 'preference');
   };
   for (const query of queries) query.addEventListener?.('change', onChange);
@@ -233,9 +204,9 @@ export function watchPreferences(): () => void {
 }
 
 /** Listen for tier changes on this page. Returns the unsubscribe. */
-export function onTierChange(listener: (state: TierState) => void): () => void {
+export function onTierChange(listener) {
   if (typeof window === 'undefined') return () => undefined;
-  const handler = (event: Event): void => listener((event as CustomEvent<TierState>).detail);
+  const handler = (event) => listener(event.detail);
   window.addEventListener(TIER_CHANGE_EVENT, handler);
   return () => window.removeEventListener(TIER_CHANGE_EVENT, handler);
 }
@@ -244,7 +215,7 @@ export function onTierChange(listener: (state: TierState) => void): () => void {
  * The visitor's explicit choice. `null` returns to automatic. A choice never
  * expires and wins over measurements (never over `?tier=`, which is QA's).
  */
-export function setUserTier(tier: Tier | null, options: TierOptions = {}): void {
+export function setUserTier(tier, options = {}) {
   const key = options.storageKey ?? DEFAULT_STORAGE_KEY;
   if (tier === null) {
     safeSet(key, null);
@@ -254,7 +225,7 @@ export function setUserTier(tier: Tier | null, options: TierOptions = {}): void 
 }
 
 /** The visitor's choice, when there is one (drives a toggle's label). */
-export function userChoseTier(options: TierOptions = {}): Tier | null {
+export function userChoseTier(options = {}) {
   const stored = parseStoredTier(safeGet(options.storageKey ?? DEFAULT_STORAGE_KEY), options.now ?? Date.now());
   return stored && stored.user ? stored.tier : null;
 }
