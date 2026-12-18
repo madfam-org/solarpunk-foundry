@@ -12,7 +12,7 @@ import {
   userChoseTier,
   watchPreferences,
 } from '../browser';
-import { DEFAULT_STORAGE_KEY, TIER_VERSION } from '../core';
+import { DEFAULT_STORAGE_SLOT, TIER_VERSION } from '../core';
 
 type Answer = 'gpu' | 'software' | 'none';
 
@@ -54,7 +54,7 @@ const set = (tier: string, source: string): void => {
   html().setAttribute('data-tier', tier);
   html().setAttribute('data-tier-source', source);
 };
-const stored = (): Record<string, unknown> => JSON.parse(localStorage.getItem(DEFAULT_STORAGE_KEY) ?? 'null') as Record<string, unknown>;
+const stored = (): Record<string, unknown> => JSON.parse(localStorage.getItem(DEFAULT_STORAGE_SLOT) ?? 'null') as Record<string, unknown>;
 
 beforeEach(() => {
   localStorage.clear();
@@ -124,7 +124,7 @@ describe('settleTier', () => {
 
   it('applies today’s reduced motion over an earlier measurement', () => {
     scriptWebgl('gpu');
-    localStorage.setItem(DEFAULT_STORAGE_KEY, JSON.stringify({ version: TIER_VERSION, tier: 'full', at: Date.now(), probed: true }));
+    localStorage.setItem(DEFAULT_STORAGE_SLOT, JSON.stringify({ version: TIER_VERSION, tier: 'full', at: Date.now(), probed: true }));
     scriptMedia({ '(prefers-reduced-motion: reduce)': true });
     expect(settleTier().tier).toBe('still');
   });
@@ -132,7 +132,7 @@ describe('settleTier', () => {
   it('leaves an override and a visitor choice untouched, and fails closed after a bootstrap error', () => {
     set('full', 'override');
     expect(settleTier()).toEqual({ tier: 'full', source: 'override' });
-    expect(localStorage.getItem(DEFAULT_STORAGE_KEY)).toBeNull();
+    expect(localStorage.getItem(DEFAULT_STORAGE_SLOT)).toBeNull();
     set('full', 'user');
     expect(settleTier()).toEqual({ tier: 'full', source: 'user' });
     set('still', 'error');
@@ -144,7 +144,7 @@ describe('settleTier', () => {
     set('full', 'signals');
     settleTier({ storageKey: 'y4d.landing_tier.v1' });
     expect(localStorage.getItem('y4d.landing_tier.v1')).not.toBeNull();
-    expect(localStorage.getItem(DEFAULT_STORAGE_KEY)).toBeNull();
+    expect(localStorage.getItem(DEFAULT_STORAGE_SLOT)).toBeNull();
   });
 });
 
@@ -154,7 +154,7 @@ describe('stepping down while a scene runs', () => {
     const seen: string[] = [];
     const stop = onTierChange((state) => seen.push(`${state.tier}:${state.source}`));
     expect(demoteTier('still', 'lost')).toEqual({ tier: 'still', source: 'lost' });
-    expect(localStorage.getItem(DEFAULT_STORAGE_KEY)).toBeNull();
+    expect(localStorage.getItem(DEFAULT_STORAGE_SLOT)).toBeNull();
     // It never raises.
     expect(demoteTier('full', 'lost').tier).toBe('still');
     stop();

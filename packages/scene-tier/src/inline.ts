@@ -15,7 +15,7 @@
  * `suppressHydrationWarning` because the bootstrap changes <html>'s attributes
  * before React hydrates.
  */
-import { DEFAULT_STORAGE_KEY } from './core';
+import { DEFAULT_STORAGE_SLOT } from './core';
 import { BOOTSTRAP_SOURCE, CORE_SOURCE } from './sources.generated';
 
 /** A key is written into an inline script, so it is held to a plain alphabet. */
@@ -42,7 +42,7 @@ export function stripComments(source: string): string {
 }
 
 export function buildSceneTierBootstrap(options: BootstrapOptions = {}): string {
-  const key = options.storageKey ?? DEFAULT_STORAGE_KEY;
+  const key = options.storageKey ?? DEFAULT_STORAGE_SLOT;
   if (!KEY_RE.test(key)) throw new Error(`scene-tier: storage key must match ${KEY_RE} (got ${JSON.stringify(key)})`);
   const classic = stripComments(CORE_SOURCE).replace(/^export\s+/gm, '');
   return `var SCENE_TIER_STORAGE_KEY = ${JSON.stringify(key)};\n${classic}\n${stripComments(BOOTSTRAP_SOURCE)}`;

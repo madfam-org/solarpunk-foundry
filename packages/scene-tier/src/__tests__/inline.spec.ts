@@ -8,7 +8,7 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_STORAGE_KEY, TIER_VERSION, classifyTier, readCheapSignals } from '../core';
+import { DEFAULT_STORAGE_SLOT, TIER_VERSION, classifyTier, readCheapSignals } from '../core';
 import { buildSceneTierBootstrap } from '../inline';
 import { BOOTSTRAP_SOURCE, CORE_SOURCE } from '../sources.generated';
 
@@ -83,12 +83,12 @@ describe('inline bootstrap parity', () => {
   });
 
   it('honours ?tier= over a stored record over signals, and today’s reduced motion over a stored full', () => {
-    const stored = { [DEFAULT_STORAGE_KEY]: JSON.stringify({ version: TIER_VERSION, tier: 'lite', at: Date.now(), probed: true }) };
+    const stored = { [DEFAULT_STORAGE_SLOT]: JSON.stringify({ version: TIER_VERSION, tier: 'lite', at: Date.now(), probed: true }) };
     expect(run({ html: new Map(), search: '?tier=still', storage: stored, nav: desktop })).toEqual({ tier: 'still', source: 'override' });
     expect(run({ html: new Map(), search: '', storage: stored, nav: desktop })).toEqual({ tier: 'lite', source: 'stored' });
-    const user = { [DEFAULT_STORAGE_KEY]: JSON.stringify({ version: TIER_VERSION, tier: 'still', at: 1, user: true }) };
+    const user = { [DEFAULT_STORAGE_SLOT]: JSON.stringify({ version: TIER_VERSION, tier: 'still', at: 1, user: true }) };
     expect(run({ html: new Map(), search: '', storage: user, nav: desktop })).toEqual({ tier: 'still', source: 'user' });
-    const full = { [DEFAULT_STORAGE_KEY]: JSON.stringify({ version: TIER_VERSION, tier: 'full', at: Date.now(), probed: true }) };
+    const full = { [DEFAULT_STORAGE_SLOT]: JSON.stringify({ version: TIER_VERSION, tier: 'full', at: Date.now(), probed: true }) };
     const calm = { '(prefers-reduced-motion: reduce)': true };
     expect(run({ html: new Map(), search: '', storage: full, nav: desktop, media: calm })).toEqual({ tier: 'still', source: 'signals' });
   });

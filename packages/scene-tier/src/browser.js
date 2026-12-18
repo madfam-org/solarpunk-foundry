@@ -18,7 +18,7 @@
  * only adds that the CSS knows the tier from the first frame.
  */
 import {
-  DEFAULT_STORAGE_KEY,
+  DEFAULT_STORAGE_SLOT,
   SOFTWARE_RENDERER_RE,
   TIER_VERSION,
   capabilityTier,
@@ -139,7 +139,7 @@ export function probeWebgl(doc = typeof document !== 'undefined' ? document : un
  * and cheap after the first call: a fresh stored record short-circuits.
  */
 export function settleTier(options = {}) {
-  const key = options.storageKey ?? DEFAULT_STORAGE_KEY;
+  const key = options.storageKey ?? DEFAULT_STORAGE_SLOT;
   const now = options.now ?? Date.now();
   let current = currentTier();
   // The bootstrap failed: stay on the drawn page.
@@ -216,7 +216,7 @@ export function onTierChange(listener) {
  * expires and wins over measurements (never over `?tier=`, which is QA's).
  */
 export function setUserTier(tier, options = {}) {
-  const key = options.storageKey ?? DEFAULT_STORAGE_KEY;
+  const key = options.storageKey ?? DEFAULT_STORAGE_SLOT;
   if (tier === null) {
     safeSet(key, null);
     return;
@@ -226,6 +226,6 @@ export function setUserTier(tier, options = {}) {
 
 /** The visitor's choice, when there is one (drives a toggle's label). */
 export function userChoseTier(options = {}) {
-  const stored = parseStoredTier(safeGet(options.storageKey ?? DEFAULT_STORAGE_KEY), options.now ?? Date.now());
+  const stored = parseStoredTier(safeGet(options.storageKey ?? DEFAULT_STORAGE_SLOT), options.now ?? Date.now());
   return stored && stored.user ? stored.tier : null;
 }

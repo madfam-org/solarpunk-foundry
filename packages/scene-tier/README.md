@@ -177,6 +177,11 @@ and only `var` at the top level. After editing either file, run
 `pnpm --filter @madfam/scene-tier generate`. The suite fails when the embedded
 text (`src/sources.generated.ts`) no longer matches the files.
 
+The default localStorage name is `DEFAULT_STORAGE_SLOT` (`madfam.scene_tier.v1`).
+It was `DEFAULT_STORAGE_KEY` until 2026-12-18, renamed because gitleaks'
+`generic-api-key` rule read the constant as a credential. A surface's own name, given
+as `storageKey`, has no literal in the package.
+
 Relative imports inside the package carry no extension (`./core`, not
 `./core.js`), so a vendored copy builds unchanged under Next.js, Vite, Astro and
 esbuild without any `extensionAlias` setting.

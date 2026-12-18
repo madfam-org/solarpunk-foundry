@@ -31,7 +31,7 @@ export interface StoredTier {
 }
 
 export declare const TIER_VERSION: number;
-export declare const DEFAULT_STORAGE_KEY: string;
+export declare const DEFAULT_STORAGE_SLOT: string;
 export declare const TIER_TTL_MS: number;
 export declare const TIERS: readonly Tier[];
 export declare const SOFTWARE_RENDERER_RE: RegExp;

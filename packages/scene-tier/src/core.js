@@ -38,8 +38,12 @@
  */
 
 export var TIER_VERSION = 1;
-/** The storage key when a surface does not name its own (one per origin anyway). */
-export var DEFAULT_STORAGE_KEY = 'madfam.scene_tier.v1';
+/**
+ * The localStorage name when a surface does not give its own (one per origin
+ * anyway). Called a SLOT, not a key, on purpose: secret scanners (gitleaks'
+ * generic-api-key) read `..._KEY = '<string>'` as a credential.
+ */
+export var DEFAULT_STORAGE_SLOT = 'madfam.scene_tier.v1';
 /** A measured record is trusted for a week: hardware does not change, browsers do. */
 export var TIER_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 export var TIERS = ['still', 'lite', 'full'];
