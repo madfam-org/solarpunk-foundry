@@ -47,8 +47,8 @@ redirect and should not become the source of truth again.
   conventions, sanitized production topology, and the Enclii CLI reference.
 - `MADFAM.md` — the fuller per-platform master reference.
 - `docs/` — port registry, licensing, integration and architecture material.
-- `packages/` — the `@madfam/*` shared package set: 16 packages and one tombstone
-  (`ui/`, retired 2026-09-05). `ls packages | wc -l` returns 17 (2026-11-12). Every package
+- `packages/` — the `@madfam/*` shared package set: 17 packages and one tombstone
+  (`ui/`, retired 2026-09-05). `ls packages | wc -l` returns 18 (2026-12-18). Every package
   extends `@madfam/tsconfig` and `@madfam/eslint-config`, and
   `scripts/check-shared-configs.mjs` fails CI if one stops.
 - `.github/workflows/` — CI: doc lint, package quality, production-readiness
@@ -234,7 +234,7 @@ solarpunk-foundry/
 ├── MADFAM.md                        # Per-platform master reference
 ├── AI_CONTEXT.md                    # Package/registry quick reference
 ├── llms.txt / llms-full.txt         # LLM context index + durable map
-├── packages/                        # 17 directories: 16 packages + 1 tombstone
+├── packages/                        # 18 directories: 17 packages + 1 tombstone
 │   ├── core/                        # @madfam/core — brand, locales, currencies, events, product registry
 │   ├── ui/                          # @madfam/ui — RETIRED 2026-09-05, tombstone only (packages/ui/README.md)
 │   ├── analytics/                   # @madfam/analytics — PostHog + event schema
@@ -249,6 +249,7 @@ solarpunk-foundry/
 │   ├── product-telemetry/           # @madfam/product-telemetry — telemetry.event/v1 client, route handler, gate
 │   ├── webhook-attribution/         # @madfam/webhook-attribution — the signed-fan-out contract, packaged
 │   ├── ecosystem-banner/            # @madfam/ecosystem-banner — landing-page ticker
+│   ├── scene-tier/                  # @madfam/scene-tier — still/lite/full device check for 3D scenes (added 2026-12-18)
 │   ├── tsconfig/                    # @madfam/tsconfig — shared TypeScript baseline
 │   ├── eslint-config/               # @madfam/eslint-config — shared ESLint baseline
 │   └── prettier-config/             # @madfam/prettier-config — shared Prettier baseline
