@@ -14,6 +14,21 @@ a contemporaneous record.
 
 ## Unreleased
 
+### 2026-12-24 — The ruled tagline, and where MADFAM's own brands are recorded
+
+- **`@madfam/core` `brand.tagline` is now the ruled tagline**, «Tecnología que devuelve
+  más de lo que toma.» It held «From Bits to Atoms. High Tech, Deep Roots.», retired as
+  a tagline by ruling R55. `brand.taglines` carries it in Spanish, English and
+  Portuguese, and `brand.motto` carries «From bits to atoms», which belongs to the Maker
+  Node and this foundry and never stands in for the tagline. A consumer that printed
+  `brand.tagline` prints the new line at its next update of the package; the package is
+  not republished by this change.
+- **The README's line under its title is the tagline**, with the motto under it. Three
+  sign-offs that used the retired line now use the motto.
+- **§IV.7 says where MADFAM's own brands are recorded:** MADFAM's registry, with ceq's
+  kits for MADFAM's tenant a generated copy. ceq stays the system of record for a
+  client's brand book.
+
 ### 2026-12-18 — New package: `@madfam/scene-tier` 0.1.0 (unpublished)
 
 - **Added `packages/scene-tier`**: one device check for every surface that draws

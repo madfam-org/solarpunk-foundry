@@ -1,8 +1,12 @@
 # 🌞 MADFAM: The Solarpunk Foundry
 
-### *From Bits to Atoms. High tech, deep roots.*
+### *Technology that gives back more than it takes.*
 
-> **Last updated:** 2026-11-26 — one row only: the `@madfam/ecosystem-banner` version in §VIII.
+*The foundry's motto: from bits to atoms.*
+
+> **Last updated:** 2026-12-24 — three places only: the tagline under the title, which is now the ruled one;
+> the note on ceq and brand books in §IV.7; nothing else was re-verified.
+> **Previous edition:** 2026-11-26 — one row only: the `@madfam/ecosystem-banner` version in §VIII.
 > **Previous edition:** 2026-09-23 — coherence re-anchor. Org counts were restated from a live
 > GitHub enumeration run that day, and every host whose status this edition changes (Nauta,
 > Forgesight, Fashion Cabinet, Tlacuilo, Telesia, Angelia, Fortuna's API, `penny.onl`,
@@ -472,6 +476,11 @@ not to route around.
 > consuming application aligns its local CSS tokens, identity constants and logo files
 > against that export; it never imports ceq. The DAM stores the truth once; each product
 > keeps its own clean-exit copy.
+>
+> **MADFAM's own brands are the exception (2026-12-24).** Their record is MADFAM's own
+> registry, where each brand's look is a pinned reading of that product's design file.
+> ceq's kits for MADFAM's tenant are a copy generated from it, never edited by hand. For a
+> client's brand book ceq stays the system of record, as above.
 
 ### 8. Messaging — third-party messages go through Angelia Courier only
 
@@ -873,7 +882,7 @@ does **not** redirect anywhere — on 2026-09-23 it served a registrar parking p
 
 > *"The best way to predict the future is to manufacture it."*
 >
-> **MADFAM** — High tech, deep roots. From bits to atoms.
+> **MADFAM** — Technology that gives back more than it takes. *From bits to atoms.*
 
 ## Repository boundary note
 

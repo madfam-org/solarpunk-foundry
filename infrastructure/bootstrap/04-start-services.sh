@@ -347,4 +347,4 @@ fi
 
 echo ""
 echo "The Solarpunk Foundry is now operational! 🌱"
-echo "From Bits to Atoms. High Tech, Deep Roots."
+echo "From bits to atoms."
