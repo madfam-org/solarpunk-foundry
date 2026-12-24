@@ -258,4 +258,4 @@ rather than green dots.
 
 ---
 
-*"From Bits to Atoms. High Tech, Deep Roots."*
+*"From bits to atoms."*

@@ -18,8 +18,29 @@ export const brand = {
   /** Full legal entity name */
   legalName: 'Innovaciones MADFAM S.A.S. de C.V.',
 
-  /** Brand tagline */
-  tagline: 'From Bits to Atoms. High Tech, Deep Roots.',
+  /**
+   * MADFAM's only tagline, in its source language (ruling R55). Before 2026-12-24
+   * this held «From Bits to Atoms. High Tech, Deep Roots.», which R55 retired as a
+   * tagline everywhere.
+   */
+  tagline: 'Tecnología que devuelve más de lo que toma.',
+
+  /** The tagline in each language the estate publishes in. Spanish is the source. */
+  taglines: {
+    es: 'Tecnología que devuelve más de lo que toma.',
+    en: 'Technology that gives back more than it takes.',
+    pt: 'Tecnologia que devolve mais do que toma.',
+  },
+
+  /**
+   * The motto. It belongs to the Maker Node and to this foundry only, and never
+   * stands in for the tagline.
+   */
+  motto: {
+    es: 'De bits a átomos',
+    en: 'From bits to atoms',
+    pt: 'De bits a átomos',
+  },
 
   /** Brand philosophy */
   philosophy: 'Solarpunk Foundry',

@@ -412,4 +412,4 @@ not the organisation these repositories live in.)*
 
 ---
 
-*The Solarpunk Foundry - From Bits to Atoms. High Tech, Deep Roots.*
+*The Solarpunk Foundry. From bits to atoms.*
