@@ -4,24 +4,134 @@
   "service": "solarpunk-foundry",
   "owner": "solarpunk-foundry",
   "coverage": "partial",
-  "source_revision": "7bd39706e059caaaedf7861e9e787de56c5a963e",
-  "observed_at": "2026-12-09T13:18:29+00:00",
+  "source_revision": "6aa5e29be0442d71645664148d866949501cf2a8",
+  "observed_at": "2026-12-28T07:48:51+00:00",
   "capabilities": [
     {
       "id": "product-projection",
       "label": "Consultar el registro público de productos",
-      "job": "Leer la proyección pública de productos que distribuye el paquete compartido.",
-      "audience": "platform_users",
+      "job": "Consultar la copia del catálogo incluida en esta revisión y distinguir los registros de productos de las marcas retiradas.",
+      "audience": "developer",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/7bd39706e059caaaedf7861e9e787de56c5a963e/packages/core/src/products/projection.public.json",
+      "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/6aa5e29be0442d71645664148d866949501cf2a8/packages/core/src/products.ts#L259-L265",
       "surfaces": [
         {
           "kind": "browser",
-          "entry": "https://github.com/madfam-org/solarpunk-foundry/blob/7bd39706e059caaaedf7861e9e787de56c5a963e/packages/core/src/products/projection.public.json",
+          "entry": "https://github.com/madfam-org/solarpunk-foundry/blob/6aa5e29be0442d71645664148d866949501cf2a8/packages/core/src/products/projection.public.json",
           "action": "read",
           "access": "anonymous",
           "observed": "source_reviewed",
-          "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/7bd39706e059caaaedf7861e9e787de56c5a963e/packages/core/src/products/projection.public.json"
+          "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/6aa5e29be0442d71645664148d866949501cf2a8/packages/core/src/products/projection.public.json#L1-L8",
+          "first_action": "Revisar la fecha de la copia y buscar el identificador del producto."
+        },
+        {
+          "kind": "sdk",
+          "entry": "@madfam/core/products · products",
+          "action": "read",
+          "access": "local_sdk",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/6aa5e29be0442d71645664148d866949501cf2a8/packages/core/src/products.ts#L259-L265",
+          "setup": "Interfaz del código fuente revisado. Se requiere una copia local compatible del paquete."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "projection-check",
+      "label": "Comprobar la coherencia del catálogo local",
+      "job": "Comparar la copia local con su suma de verificación y el módulo generado para detectar cambios sin regenerar archivos.",
+      "audience": "developer",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/6aa5e29be0442d71645664148d866949501cf2a8/scripts/check-product-projection.mjs#L334-L394",
+      "surfaces": [
+        {
+          "kind": "cli",
+          "entry": "node scripts/check-product-projection.mjs",
+          "action": "verify",
+          "access": "local_development",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/6aa5e29be0442d71645664148d866949501cf2a8/scripts/check-product-projection.mjs#L576-L604",
+          "setup": "Desde la raíz del repositorio, sin la opción de escritura. La revisión no compara la copia con una fuente remota."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "banner-selection",
+      "label": "Seleccionar productos para la franja del ecosistema",
+      "job": "Obtener en el orden del catálogo los productos con sitio público, etapa activa o beta y visibilidad habilitada para la franja.",
+      "audience": "developer",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/6aa5e29be0442d71645664148d866949501cf2a8/packages/core/src/products.ts#L334-L368",
+      "surfaces": [
+        {
+          "kind": "sdk",
+          "entry": "@madfam/core/products · getBannerProducts()",
+          "action": "read",
+          "access": "local_sdk",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/6aa5e29be0442d71645664148d866949501cf2a8/packages/core/src/products.ts#L364-L368",
+          "setup": "Interfaz del código fuente revisado. Se requiere una copia local compatible del paquete."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "scene-tier",
+      "label": "Elegir el nivel de detalle de una escena",
+      "job": "Elegir una imagen fija, una escena ligera o una completa según las señales del dispositivo y las preferencias de movimiento y ahorro de datos.",
+      "audience": "developer",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/6aa5e29be0442d71645664148d866949501cf2a8/packages/scene-tier/src/core.js#L87-L101",
+      "surfaces": [
+        {
+          "kind": "sdk",
+          "entry": "@madfam/scene-tier · classifyTier(signals)",
+          "action": "run",
+          "access": "local_sdk",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/6aa5e29be0442d71645664148d866949501cf2a8/packages/scene-tier/src/index.ts#L1-L15",
+          "setup": "Interfaz del código fuente revisado. Se requiere una copia local compatible del paquete."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "screen-template",
+      "label": "Identificar una pantalla por su ruta",
+      "job": "Buscar la plantilla de pantalla más específica que coincide con una ruta, sin incluir los parámetros de consulta ni el fragmento.",
+      "audience": "developer",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/6aa5e29be0442d71645664148d866949501cf2a8/packages/product-telemetry/src/match.ts#L112-L125",
+      "surfaces": [
+        {
+          "kind": "sdk",
+          "entry": "@madfam/product-telemetry · matchScreen(templates, pathname)",
+          "action": "run",
+          "access": "local_sdk",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/6aa5e29be0442d71645664148d866949501cf2a8/packages/product-telemetry/src/index.ts#L67",
+          "setup": "Interfaz del código fuente revisado. Se requiere una copia local compatible del paquete."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "event-catalog-check",
+      "label": "Comprobar un evento antes de registrarlo",
+      "job": "Contrastar la pantalla, la acción y las propiedades de un evento con el catálogo local del producto e identificar por qué se rechaza.",
+      "audience": "developer",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/6aa5e29be0442d71645664148d866949501cf2a8/packages/product-telemetry/src/catalog.ts#L78-L103",
+      "surfaces": [
+        {
+          "kind": "sdk",
+          "entry": "@madfam/product-telemetry · applyCatalog(event, catalog)",
+          "action": "verify",
+          "access": "local_sdk",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/solarpunk-foundry/blob/6aa5e29be0442d71645664148d866949501cf2a8/packages/product-telemetry/src/index.ts#L64",
+          "setup": "Interfaz del código fuente revisado. Se requiere una copia local compatible del paquete."
         }
       ],
       "offers": []
